@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar Walied | BIM MEP Engineer</title>
+  <meta name="description" content="Omar Walied — Mechanical BIM Engineer. HVAC, Fire Fighting, Plumbing & MEP coordination with Revit, Navisworks, AutoCAD and Autodesk Forma. Design · Coordinate · Optimize." />
+  <meta name="theme-color" content="#05070d" />
+  <meta property="og:title" content="Omar Walied | BIM MEP Engineer" />
+  <meta property="og:description" content="Design · Coordinate · Optimize — Mechanical BIM Engineer based in Cairo, Egypt." />
+  <meta property="og:image" content="assets/banner.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { 950: '#04060b', 900: '#070a12', 800: '#0b101c', 700: '#111827', 600: '#1a2336' },
+            steel: { 100: '#e6e9ef', 300: '#b4bccb', 400: '#8a94a8', 500: '#6b7589' },
+            pipe: { blue: '#3b82f6', red: '#e2533b' }
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-ink-950 text-steel-300 font-body antialiased selection:bg-pipe-blue/30 selection:text-white">
+  <div id="progress" class="fixed left-0 top-0 z-[60] h-[2px] w-0 bg-gradient-to-r from-pipe-blue to-pipe-red"></div>
+  <div id="glow" class="pointer-events-none fixed z-0 hidden h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full md:block"></div>
+
+  <!-- ================= NAV ================= -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <a href="#home" class="font-display text-sm font-light uppercase tracking-[0.35em] text-white">
+        O<span class="text-pipe-blue">.</span>Walied
+      </a>
+      <nav class="hidden items-center gap-8 md:flex">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <button id="menuBtn" aria-label="Menu" aria-expanded="false" class="md:hidden text-white">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden border-t border-white/5 bg-ink-950/95 px-6 py-4 backdrop-blur md:hidden">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#education" class="mobile-link">Education</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- ================= HERO ================= -->
+    <section id="home" class="relative flex min-h-screen items-center justify-center overflow-hidden">
+      <canvas id="bg" class="absolute inset-0 h-full w-full"></canvas>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(4,6,11,0.55)_0%,rgba(4,6,11,0.92)_70%)]"></div>
+      <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent"></div>
+
+      <div class="relative z-10 mx-auto max-w-4xl px-6 pt-20 text-center">
+        <p class="reveal mb-6 font-display text-[11px] uppercase tracking-[0.5em] text-pipe-blue">Cairo · Egypt</p>
+        <h1 class="reveal font-display text-4xl font-light uppercase tracking-[0.28em] text-steel-100 sm:text-6xl md:text-7xl" style="--d:.1s">
+          Omar Walied
+        </h1>
+        <div class="reveal mx-auto mt-8 flex items-center justify-center gap-5" style="--d:.2s">
+          <span class="h-px w-10 bg-steel-500/60 sm:w-24"></span>
+          <h2 class="font-display text-xs font-light uppercase tracking-[0.4em] text-steel-400 sm:text-base">BIM MEP Engineer</h2>
+          <span class="h-px w-10 bg-steel-500/60 sm:w-24"></span>
+        </div>
+        <p class="reveal mt-8 font-display text-[10px] uppercase tracking-[0.45em] text-steel-500 sm:text-xs" style="--d:.3s">
+          <span id="typed"></span><span class="caret">|</span>
+        </p>
+        <p class="reveal mx-auto mt-10 max-w-xl text-sm leading-relaxed text-steel-400 sm:text-base" style="--d:.4s">
+          Mechanical BIM Engineer combining hands-on MEP site execution with accurate, coordinated and constructible BIM models.
+        </p>
+
+        <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4" style="--d:.5s">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="assets/Omar_Walied_CV.pdf" download class="btn-ghost">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+            Download CV
+          </a>
+        </div>
+
+        <!-- discipline icons (same as banner) -->
+        <div class="reveal mt-16 flex items-center justify-center gap-6 text-steel-500" style="--d:.6s">
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M3 21V9l5-3v15M8 21V4l8 2v15M16 21v-9l5 2v7M2 21h20M11 9h2M11 13h2M11 17h2"/></svg>
+          <span class="h-5 w-px bg-white/10"></span>
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5"/><path d="M12 10.5C12 6 10 4 7 4.5M13.5 12c4.500 0 6.500-2 6-5M12 13.500c0 4.500 2 6.500 5 6M10.500 12C6 12 4 14 4.500 17"/></svg>
+          <span class="h-5 w-px bg-white/10"></span>
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+          <span class="h-5 w-px bg-white/10"></span>
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M12 3C8 9 6 12 6 15a6 6 0 0012 0c0-3-2-6-6-12z"/></svg>
+        </div>
+      </div>
+
+      <a href="#about" aria-label="Scroll" class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-steel-500">
+        <span class="scroll-hint block h-10 w-6 rounded-full border border-steel-500/50"></span>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal section-head"><span>01</span><h3>About</h3></div>
+        <div class="grid items-start gap-12 md:grid-cols-5">
+          <div class="reveal md:col-span-3">
+            <p class="text-lg font-light leading-relaxed text-steel-100 sm:text-xl">
+              Mechanical BIM Engineer with practical experience in <span class="text-white">MEP site execution</span> and <span class="text-white">BIM mechanical modeling</span>.
+            </p>
+            <p class="mt-6 leading-relaxed text-steel-400">
+              Skilled in HVAC, Fire Fighting, Plumbing and MEP coordination, with hands-on experience using Autodesk Revit, Navisworks, AutoCAD and Autodesk Forma. I combine practical construction knowledge with BIM workflows to develop accurate, coordinated and constructible MEP models.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span class="chip chip-blue">HVAC</span>
+              <span class="chip chip-red">Fire Fighting</span>
+              <span class="chip chip-blue">Plumbing</span>
+              <span class="chip">MEP Coordination</span>
+              <span class="chip">BIM 4D / 5D</span>
+            </div>
+          </div>
+
+          <div class="reveal grid grid-cols-2 gap-4 md:col-span-2" style="--d:.15s">
+            <div class="card text-center">
+              <div class="font-display text-3xl font-light text-white">3</div>
+              <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-steel-500">MEP Systems</div>
+            </div>
+            <div class="card text-center">
+              <div class="font-display text-3xl font-light text-white">1</div>
+              <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-steel-500">BIM Diploma</div>
+            </div>
+            <div class="card text-center">
+              <div class="font-display text-3xl font-light text-white">B.Eng</div>
+              <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-steel-500">Mechanical Power</div>
+            </div>
+            <div class="card text-center">
+              <div class="font-display text-3xl font-light text-white">Site<span class="text-pipe-blue">+</span>BIM</div>
+              <div class="mt-2 text-[11px] uppercase tracking-[0.25em] text-steel-500">Dual Experience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience" class="section bg-ink-900/60">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal section-head"><span>02</span><h3>Experience</h3></div>
+
+        <div class="timeline">
+          <!-- Job -->
+          <article class="reveal t-item">
+            <span class="t-dot t-dot-live"></span>
+            <div class="card">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-display text-lg font-medium text-white">Jr. Site Mechanical Engineer</h4>
+                  <p class="mt-1 text-sm text-pipe-blue">Better Home Group <span class="text-steel-500">· Cairo Business Plaza – New Administrative Capital, Egypt</span></p>
+                </div>
+                <span class="date">Jan 2026 – Present</span>
+              </div>
+              <ul class="bullets mt-5">
+                <li>Supervised HVAC, Fire Fighting and Plumbing installation works, ensuring compliance with approved shop drawings and project specifications.</li>
+                <li>Coordinated directly with contractors to resolve technical issues and ensure proper execution of MEP works.</li>
+                <li>Conducted site inspections to verify installation quality and compliance with approved drawings and specifications.</li>
+                <li>Reviewed MEP shop drawings and coordinated with the technical office to address technical issues and support site execution.</li>
+                <li>Monitored project progress and verified executed quantities against site conditions and BOQ requirements, reviewing contractor payment statements to ensure accurate assessment of completed works.</li>
+                <li>Prepared and maintained Excel-based quantity tracking sheets, progress reports, BOQ comparison sheets and material tracking sheets.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Diploma -->
+          <article class="reveal t-item">
+            <span class="t-dot"></span>
+            <div class="card">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-display text-lg font-medium text-white">MEP BIM Diploma</h4>
+                  <p class="mt-1 text-sm text-pipe-blue">KAITECH <span class="text-steel-500">· Remote</span></p>
+                </div>
+                <span class="date">Dec 2025 – Sep 2026</span>
+              </div>
+              <ul class="bullets mt-5">
+                <li>Studied BIM fundamentals, ISO 19650 standards and BIM 5D concepts.</li>
+                <li>Developed practical skills in Autodesk Revit for mechanical modeling, family creation, parametric modeling and worksharing.</li>
+                <li>Gained experience in model coordination and clash detection using Autodesk Navisworks.</li>
+                <li>Learned Dynamo visual programming, automation, code implementation and AI integration.</li>
+                <li>Gained experience with Autodesk Forma cloud-based BIM collaboration workflows.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Intern -->
+          <article class="reveal t-item">
+            <span class="t-dot"></span>
+            <div class="card">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-display text-lg font-medium text-white">Mechanical Engineer Intern – MEP</h4>
+                  <p class="mt-1 text-sm text-pipe-blue">MADKOUR Group <span class="text-steel-500">· New Cairo, Egypt · Onsite</span></p>
+                </div>
+                <span class="date">Aug 2024 – Oct 2024</span>
+              </div>
+              <ul class="bullets mt-5">
+                <li>Gained practical exposure to HVAC and chilled water systems, including chillers, pumps, AHUs and CRAC units.</li>
+                <li>Reviewed AutoCAD drawings to understand MEP layouts and identify system components, including dampers, sensors, differential pressure switches (DPS), expansion tanks and dosing pumps.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal section-head"><span>03</span><h3>Projects</h3></div>
+
+        <article class="reveal card project">
+          <div class="project-visual" aria-hidden="true">
+            <svg viewBox="0 0 400 260" class="h-full w-full">
+              <g fill="none" stroke-width="1" stroke="rgba(180,188,203,.25)">
+                <path d="M30 220V90l60-30h120l60 30v130z"/>
+                <path d="M30 90h240M90 60v160M150 60v160M210 60v160"/>
+                <path d="M270 220V120l70-20v120z"/>
+              </g>
+              <path class="pipe pipe-blue" d="M20 190h140v-40h120v40h100" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+              <path class="pipe pipe-red" d="M20 170h110v-60h150v60h100" fill="none" stroke="#e2533b" stroke-width="3" stroke-linecap="round"/>
+              <path class="pipe" d="M60 215V120h120V80" fill="none" stroke="#8a94a8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="chip chip-blue">BIM Graduation Project</span>
+              <span class="date">Jun 2026 – Sep 2026</span>
+            </div>
+            <h4 class="mt-4 font-display text-2xl font-light text-white">Multi-Building School</h4>
+            <p class="mt-1 text-sm text-steel-500">KAITECH BIM Diploma · Remote</p>
+            <p class="mt-4 text-sm leading-relaxed text-steel-400">
+              Served as <span class="text-white">Mechanical Team Head</span>, coordinating mechanical team activities, reviewing task deliverables and reporting to the overall Team Leader.
+            </p>
+            <ul class="bullets mt-5 text-sm">
+              <li>Developed HVAC, Fire Fighting and Plumbing BIM models for multiple school buildings using Autodesk Revit.</li>
+              <li>Participated in developing the Mechanical BIM Template, project BEP and CDE.</li>
+              <li>Managed model sharing and collaboration through Autodesk Forma using Design Collaboration.</li>
+              <li>Performed multidisciplinary coordination and clash resolution using Autodesk Navisworks.</li>
+              <li>Participated in BOQ preparation and quantity extraction.</li>
+              <li>Contributed to 4D BIM scheduling and construction simulation using Synchro.</li>
+              <li>Created AR/VR project visualizations using Augin and Lumion.</li>
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="chip">Revit</span><span class="chip">Navisworks</span><span class="chip">Forma</span><span class="chip">Synchro</span><span class="chip">Augin</span><span class="chip">Lumion</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="section bg-ink-900/60">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal section-head"><span>04</span><h3>Skills</h3></div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="reveal card">
+            <h4 class="skill-title"><i class="dot bg-pipe-blue"></i>BIM &amp; Modeling Software</h4>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip chip-blue">Autodesk Revit</span><span class="chip chip-blue">AutoCAD</span><span class="chip chip-blue">Autodesk Navisworks</span><span class="chip chip-blue">Autodesk Forma</span>
+            </div>
+          </div>
+          <div class="reveal card" style="--d:.08s">
+            <h4 class="skill-title"><i class="dot bg-pipe-red"></i>MEP Technical Skills</h4>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip chip-red">HVAC Systems</span><span class="chip chip-red">Fire Fighting Systems</span><span class="chip chip-red">Plumbing Systems</span><span class="chip chip-red">MEP Modeling</span>
+            </div>
+          </div>
+          <div class="reveal card" style="--d:.16s">
+            <h4 class="skill-title"><i class="dot bg-steel-300"></i>BIM Coordination &amp; Management</h4>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip">BIM Coordination</span><span class="chip">Clash Detection</span><span class="chip">Revit Worksharing</span><span class="chip">Model Coordination</span><span class="chip">4D BIM &amp; Construction Simulation</span>
+            </div>
+          </div>
+          <div class="reveal card" style="--d:.24s">
+            <h4 class="skill-title"><i class="dot bg-steel-300"></i>Programming &amp; Other Software</h4>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="chip">Dynamo</span><span class="chip">Synchro 4D</span><span class="chip">Augin</span><span class="chip">Microsoft Excel</span><span class="chip">Microsoft Word</span><span class="chip">Microsoft PowerPoint</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education" class="section">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="reveal section-head"><span>05</span><h3>Education</h3></div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="reveal card md:col-span-2">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <h4 class="font-display text-lg font-medium text-white">Bachelor of Engineering in Mechanical Power Engineering</h4>
+              <span class="date">Oct 2019 – Jun 2024</span>
+            </div>
+            <p class="mt-1 text-sm text-pipe-blue">Faculty of Engineering <span class="text-steel-500">· Shoubra, Benha University</span></p>
+            <dl class="mt-5 space-y-2 text-sm">
+              <div class="flex gap-2"><dt class="text-steel-500">Overall Grade:</dt><dd class="text-steel-100">Very Good</dd></div>
+              <div class="flex flex-wrap gap-x-2"><dt class="text-steel-500">Graduation Project:</dt><dd class="text-steel-100">Performance Enhancement of a Flat Plate Solar Collector <span class="text-pipe-red">— Grade: Excellent</span></dd></div>
+            </dl>
+          </div>
+
+          <div class="space-y-6">
+            <div class="reveal card" style="--d:.1s">
+              <h4 class="skill-title">Languages</h4>
+              <ul class="mt-4 space-y-3 text-sm">
+                <li class="flex items-center justify-between"><span class="text-steel-100">Arabic</span><span class="text-steel-500">Native</span></li>
+                <li class="flex items-center justify-between"><span class="text-steel-100">English</span><span class="text-steel-500">Upper-Intermediate (B2)</span></li>
+              </ul>
+            </div>
+            <div class="reveal card" style="--d:.2s">
+              <h4 class="skill-title">Military Service</h4>
+              <p class="mt-4 flex items-center justify-between text-sm"><span class="text-steel-100">Completed</span><span class="text-steel-500">Oct 2024 – Dec 2025</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section bg-ink-900/60">
+      <div class="mx-auto max-w-5xl px-6">
+        <div class="reveal section-head"><span>06</span><h3>Contact</h3></div>
+
+        <div class="grid gap-10 md:grid-cols-2">
+          <div class="reveal">
+            <p class="font-display text-2xl font-light leading-snug text-steel-100 sm:text-3xl">
+              Let's design, coordinate and <span class="text-pipe-blue">optimize</span> your next project.
+            </p>
+            <ul class="mt-8 space-y-4 text-sm">
+              <li><a href="mailto:omarwalled16@gmail.com" class="contact-row"><span class="contact-ic">@</span>omarwalled16@gmail.com</a></li>
+              <li><a href="tel:+201014465270" class="contact-row"><span class="contact-ic">☎</span>(+20) 1014465270</a></li>
+              <li><a href="https://www.linkedin.com/in/omarwalied" target="_blank" rel="noopener" class="contact-row"><span class="contact-ic">in</span>linkedin.com/in/omarwalied</a></li>
+              <li class="contact-row cursor-default"><span class="contact-ic">⌖</span>Cairo, Egypt</li>
+            </ul>
+          </div>
+
+          <form id="contactForm" class="reveal card space-y-4" style="--d:.1s">
+            <div>
+              <label for="name" class="label">Name</label>
+              <input id="name" name="name" required class="input" placeholder="Your name" />
+            </div>
+            <div>
+              <label for="email" class="label">Email</label>
+              <input id="email" name="email" type="email" required class="input" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="message" class="label">Message</label>
+              <textarea id="message" name="message" rows="4" required class="input resize-none" placeholder="Tell me about your project…"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full justify-center">Send Message</button>
+            <p class="text-center text-xs text-steel-500">Opens your email app with the message ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/5 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 text-xs text-steel-500 sm:flex-row">
+      <p>© <span id="year"></span> Omar Walied. All rights reserved.</p>
+      <p class="font-display uppercase tracking-[0.35em]">Design · Coordinate · Optimize</p>
+    </div>
+  </footer>
+
+  <button id="toTop" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-ink-800/80 text-white backdrop-blur transition hover:border-pipe-blue">
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
